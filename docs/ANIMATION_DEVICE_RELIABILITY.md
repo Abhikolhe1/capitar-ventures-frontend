@@ -318,3 +318,38 @@ Chrome results only. Firefox/WebKit, the user's own browser and physical phones
 are pending. Unrelated: other About Us specs failed because the live CMS response
 had no Mission section, so they timed out waiting for `#mission` or found 2 of 3
 artwork surfaces.
+
+
+## 1 December 2026: Venture Debt uses click-only accordions
+
+The user replaced the earlier desktop/mobile pinned progression requirement.
+First Principles signals and Solve With Us steps now use local selection state,
+with no pinned track or scroll-driven selection. Both sections remain in normal
+document flow at every viewport height. Clicking or keyboard-activating a title
+changes the active description and retains the existing signal artwork reveal.
+Before You Decide places its description below the heading across the container.
+
+The uploaded square CMS PNG contains large transparent margins. Header, mobile
+drawer and footer share alpha-bound cropping at original resolution, cached per
+source. SVGs pass through unchanged; canvas/CORS failures retain the source image.
+
+Validation: local automated Chrome checks cover 1440x900, 390x844 and 1366x600,
+OS reduce/no-preference/system preferences, old saved reduction choices, wheel
+and reverse wheel preserving selection, keyboard selection, description width,
+and the actual uploaded PNG as a local fixture. Physical device checks remain
+pending; automated results do not certify the existing user browser/profile.
+
+## 1 December 2026: PNG logo downsampling
+
+The supplied `Capitar logo-02.png` has a 4167px square artboard and approximately
+3889px-wide visible artwork. Cropping alone still left the browser shrinking that
+artwork to a 121.5px slot. BrandImage now progressively downsamples with high-quality
+canvas filtering and supplies prepared 1x–4x PNG sources. The desktop/footer slot
+uses a whole 122px width; the mobile header retains its 112px width. Original file,
+transparent padding detection, CMS replacement support and unavailable-canvas/CORS
+fallback are retained. SVGs remain unchanged.
+
+Automated Chrome verification covers desktop/mobile layout at device pixel ratios
+1, 2 and 3, plus existing footer alignment and click-flow checks under normal,
+reduced and real-system OS preferences. Compared before/after logo crops visually.
+These results do not establish physical-device or existing-profile behavior.

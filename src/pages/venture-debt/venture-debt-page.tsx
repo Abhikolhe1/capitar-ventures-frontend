@@ -15,7 +15,6 @@ import { SectionBadge } from 'src/components/website/section-badge';
 import { ContentButton } from 'src/components/website/content-button';
 
 import { PixelReveal } from './pixel-reveal';
-import { usePinnedSteps } from './use-pinned-steps';
 
 const asset = (file: string) => `/assets/venture-debt/${file}`;
 function Badge({ children, light = false }: { children: string; light?: boolean }) {
@@ -64,16 +63,8 @@ export default function VentureDebtPage() {
   const chapterTimeline = useRef<HTMLElement>(null);
   // Begin as each part enters the screen, so the section is filled before it is read.
   useSectionReveal(practiceSection, JSON.stringify(practice), { start: 'top bottom', minDuration: 0.6 });
-  const {
-    trackRef: signalsTrack,
-    active: signalIndex,
-    select: setSignal,
-  } = usePinnedSteps(Math.max(1, signals.length), before.enabled, true);
-  const {
-    trackRef: processTrack,
-    active: stepIndex,
-    select: setStep,
-  } = usePinnedSteps(Math.max(1, steps.length), process.enabled, true);
+  const [signalIndex, setSignal] = useState(0);
+  const [stepIndex, setStep] = useState(0);
   const signal = Math.min(signalIndex, signals.length - 1);
   const step = Math.min(stepIndex, steps.length - 1);
   const [chapter, setChapter] = useState('before');
@@ -206,8 +197,8 @@ export default function VentureDebtPage() {
               <img src={asset('3d1ba.svg')} alt="" />
               <img src={asset('4a725.svg')} alt="" />
             </div>
-            <div className="vd-scroll-track vd-signals-track" ref={signalsTrack}>
-              <div className="vd-signals-grid vd-pinned-panel">
+            <div className="vd-signals-track">
+              <div className="vd-signals-grid">
                 <div>
                   <h2>
                     {before.signalsHeading}
@@ -261,8 +252,8 @@ export default function VentureDebtPage() {
           className="vd-process"
           aria-labelledby="vd-process-title"
         >
-          <div className="vd-scroll-track vd-process-track" ref={processTrack}>
-            <div className="vd-container vd-process-grid vd-pinned-panel">
+          <div className="vd-process-track">
+            <div className="vd-container vd-process-grid">
               <div>
                 <Badge light>{process.sectionLabel}</Badge>
                 <h2 id="vd-process-title">{process.heading}</h2>

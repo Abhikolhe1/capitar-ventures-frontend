@@ -15,6 +15,8 @@ import { websiteTokens } from 'src/theme/website-theme';
 import { OutlinedCta } from 'src/components/website/outlined-cta';
 import { AuroraGlassButton } from 'src/components/website/aurora-glass-button';
 
+import { BrandImage } from './brand-image';
+
 function NavItem({ item, close, dark = false }: { item: ContentLink; close?: () => void; dark?: boolean }) {
   if (item.label === 'Venture Debt') item = { ...item, enabled: true, href: '/venture-debt' };
   if (item.label === 'Portfolio') item = { ...item, enabled: true, href: '/portfolio' };
@@ -156,13 +158,11 @@ export function Header({ data, colorFlow = true }: { data: GlobalContent; colorF
             sx={{ display: 'inline-flex', flexShrink: 0 }}
           >
             {logo && (
-              <Box
-                component="img"
-                src={logo.url}
+              <BrandImage src={logo.url}
                 alt="Capitar Ventures"
-                width={121.5}
+                width={122}
                 height={32}
-                sx={{ width: { xs: 112, md: 121.5 }, objectFit: 'contain', filter: logoMonochrome ? 'brightness(0)' : 'none' }}
+                sx={{ width: { xs: 112, md: 122 }, objectFit: 'contain', filter: logoMonochrome ? 'brightness(0)' : 'none' }}
               />
             )}
           </Box>
@@ -214,11 +214,9 @@ export function Header({ data, colorFlow = true }: { data: GlobalContent; colorF
               onClick={() => setOpen(false)}
               sx={{ display: 'inline-flex' }}
             >
-              <Box
-                component="img"
-                src={data.brandLogo.url}
+              <BrandImage src={data.brandLogo.url}
                 alt="Capitar Ventures"
-                width={121.5}
+                width={122}
                 height={32}
                 sx={{ width: 112, objectFit: 'contain' }}
               />

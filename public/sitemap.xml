@@ -6,4 +6,6 @@
   <url><loc>http://72.61.232.63:3051/portfolio</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>http://72.61.232.63:3051/about-us</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>http://72.61.232.63:3051/blog</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>http://72.61.232.63:3051/privacy-policy</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>http://72.61.232.63:3051/regulatory-disclosures</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
 </urlset>

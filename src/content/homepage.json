@@ -7,7 +7,7 @@
   },
   "global": {
     "brandLogo": {
-      "url": "/assets/capitar/logo.svg"
+      "url": "/assets/capitar/capitar-logo.png"
     },
     "navigation": [
       {
@@ -38,7 +38,7 @@
     "footer": {
       "enabled": true,
       "brandLogo": {
-        "url": "/assets/icons/footer/footer_icon.svg",
+        "url": "/assets/capitar/capitar-logo.png",
         "alternativeText": "Capitar Ventures"
       },
       "logoMonochrome": false,
@@ -138,6 +138,11 @@
         {
           "label": "PRIVACY",
           "href": "/privacy-policy",
+          "enabled": true
+        },
+        {
+          "label": "REGULATORY DISCLOSURE",
+          "href": "/regulatory-disclosures",
           "enabled": true
         }
       ],

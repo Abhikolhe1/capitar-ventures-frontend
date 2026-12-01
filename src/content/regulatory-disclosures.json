@@ -1,0 +1,39 @@
+{
+  "title": "Regulatory Disclosures",
+  "fundHeading": "Fund information",
+  "funds": [
+    { "name": "Capitar Ventures India Debt Fund – I", "registrationNumber": "INR/AIF2/22-23/1134", "category": "Category II AIF", "strategy": "Venture Debt", "scoresId": "AIF01030" },
+    { "name": "Capitar Ventures Fund II", "registrationNumber": "INR/AIF2/22-23/1134", "category": "Category II AIF", "strategy": "Venture Debt", "scoresId": "AIF01030" },
+    { "name": "Capitar Ventures Growth Fund", "registrationNumber": "IN/AIF1/26-27/2194", "category": "Category I AIF", "strategy": "Angel Fund", "scoresId": "aifn00838" },
+    { "name": "Capitar Investment Advisors LLP", "registrationNumber": "INP000010308", "category": "—", "strategy": "Co-Investment Services (Co-PMS)", "scoresId": "Pmn00172" }
+  ],
+  "registeredOfficeLabel": "Registered office:",
+  "registeredOffice": "417, 4th Floor, Lodha Supremus, 11th Road, off Mahakali Caves Road, Andheri East, Mumbai, Maharashtra 400069",
+  "grievanceHeading": "Grievance resolution",
+  "grievanceDescription": "Grievance resolution is of paramount importance to us. If you have a grievance or complaint, please contact us first using the details below.",
+  "investorHeading": "Investor Relations",
+  "investorContacts": [
+    { "service": "Venture Debt and Co-PMS", "name": "Savera Choudhary", "email": "ir@capitar.in" },
+    { "service": "Angel Fund", "name": "Savera Choudhary", "email": "ir.cvgf@capitar.in" }
+  ],
+  "complianceHeading": "Compliance Officer",
+  "complianceDescription": "You may also contact our Compliance Officer, Siddhesh Krishna Kamtekar:",
+  "complianceContacts": [
+    { "service": "Venture Debt and Co-PMS", "email": "compliance@capitar.in" },
+    { "service": "Angel Fund", "email": "compliance.cvgf@capitar.in" }
+  ],
+  "scoresHeading": "Filing a complaint on SCORES (SEBI)",
+  "scoresDescription": "If you are not satisfied with the resolution provided by us, you may lodge your grievance with SEBI on SCORES at",
+  "scoresUrl": "https://scores.sebi.gov.in",
+  "helplineDescription": "For queries, feedback or to check the status of a complaint, please contact SEBI's toll-free helpline at",
+  "helplinePrimary": "1800 266 7575",
+  "helplineSecondary": "1800 22 7575",
+  "odrHeading": "SMART ODR",
+  "odrDescription": "SMART ODR helps you resolve disputes by connecting you with Online Dispute Resolution (ODR) institutions. It is a platform built by the seven Market Infrastructure Institutions (NSE, BSE, MSE, CDSL, NSDL, MCX and NCDEX) to make it easier to resolve disputes related to the securities market through ODR institutions.",
+  "escalationHeading": "How to escalate a dispute:",
+  "escalationSteps": [
+    { "description": "If you have tried to resolve your dispute with us and are dissatisfied with the resolution, you can file the dispute on SCORES, SEBI's investor grievance redressal portal." },
+    { "description": "If you are still dissatisfied with the resolution on SCORES, you can file the dispute on SMART ODR, and it will be resolved within 90 days." },
+    { "description": "You can track your case through the dispute resolution cycle on SMART ODR at", "url": "https://smartodr.in" }
+  ]
+}

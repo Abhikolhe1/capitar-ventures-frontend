@@ -20,6 +20,7 @@ import { footerMobileStyles } from 'src/theme/later-section-mobile';
 
 import { HeroBackgroundVideo } from 'src/sections/home/hero/hero-background-video';
 
+import { BrandImage } from './brand-image';
 import { footerAiDestination, CAPITAR_INTRODUCTION_PROMPT } from './footer-ai';
 
 function FooterLink({
@@ -399,6 +400,9 @@ export function Footer({ data, brandLogo }: { data?: FooterContent; brandLogo?: 
     const configured = data.legalLinks.find((item) =>
       label === 'Privacy Policy' ? /privacy/i.test(item.label) : item.label.trim().toLowerCase() === label.toLowerCase()
     );
+    if (label === 'Regulatory Disclosure') return {
+      ...configured, label: label.toUpperCase(), href: '/regulatory-disclosures', enabled: true,
+    };
     return { ...configured, label: label.toUpperCase(), enabled: configured?.enabled ?? false };
   });
   const aiLinks = data.aiLinks.map((item) => ({
@@ -514,11 +518,9 @@ export function Footer({ data, brandLogo }: { data?: FooterContent; brandLogo?: 
                     '&:focus-visible': { outline: '2px solid #193969' },
                   }}
                 >
-                  <Box
-                    component="img"
-                    src={logo}
+                  <BrandImage src={logo}
                     alt="Capitar Ventures"
-                    width={121.5}
+                    width={122}
                     height={32}
                     sx={{
                       display: 'block',
