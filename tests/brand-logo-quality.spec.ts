@@ -28,6 +28,9 @@ for (const density of [1, 2, 3]) {
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
       await page.locator('header img').first().screenshot({ path: `test-results/header-logo-${width}-${density}x.png` });
     }
+    await page.goto('/');
+    await expect(page.locator('main')).toHaveAttribute('aria-busy', 'false');
+    await expect(page.locator('header img').first()).toHaveCSS('filter', 'brightness(0) invert(1)');
     await context.close();
   });
 }

@@ -162,7 +162,7 @@ export function Header({ data, colorFlow = true }: { data: GlobalContent; colorF
                 alt="Capitar Ventures"
                 width={122}
                 height={32}
-                sx={{ width: { xs: 112, md: 122 }, objectFit: 'contain', filter: logoMonochrome ? 'brightness(0)' : 'none' }}
+                sx={{ width: { xs: 112, md: 122 }, objectFit: 'contain', filter: !pastHero ? 'brightness(0) invert(1)' : logoMonochrome ? 'brightness(0)' : 'none' }}
               />
             )}
           </Box>
