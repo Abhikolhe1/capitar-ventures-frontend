@@ -56,11 +56,15 @@
   height: 1778px;
   left: -966px;
   top: -419px;
+  /* Cache the large SVG blur while its parent fades during the colour handoff.
+     Promoting the parent would isolate the glass artwork's lighten blend. */
+  will-change: transform;
 }
 .vd-hero-copy {
   position: relative;
   z-index: 1;
   padding-top: 80px;
+  will-change: opacity;
 }
 .vd-hero h1 {
   font-size: 72px;

@@ -161,7 +161,6 @@ export default function VentureDebtPage() {
       <nav ref={chapterTimeline} className="vd-chapters" aria-label="Venture debt sections" style={pendingCopy}>
         <Box
           className="vd-chapters-inner"
-          data-scroll-native
           sx={{ maxWidth: 1441, mx: 'auto', width: '100%', px: { xs: '20px', sm: 6, lg: '100px' } }}
         >
           {chapters.map(([id, label], i) => (

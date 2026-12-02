@@ -1,5 +1,30 @@
 # Animation and device reliability: incident and prevention guide
 
+## 2 December 2026: Venture Debt hero wheel handoff
+
+Reported on desktop Chrome with mouse/trackpad, leaving the live Venture Debt
+hero. In automated 1440 x 900 Chrome, the chapter bar's unconditional
+`data-scroll-native` bypassed Lenis when it crossed the stationary cursor. Small
+40px wheel inputs stalled around the same position and switched to native 40px
+steps. Removing the bypass keeps vertical gestures on Lenis; `allowNestedScroll`
+still permits horizontal scrolling in the compact chapter bar.
+
+The large SVG glow's Gaussian blur also increased frame rendering time during
+the hero fade. Cache the glow using `will-change: transform`, and promote the
+copy's opacity. Do not promote/isolate the entire artwork wrapper: that changes
+the glass image's `lighten` blending at full opacity. An automated live-content
+A/B measured 20 frames above 30ms before and 3 with the glow cached in the sampled
+handoff; timing depends on hardware/load and is diagnostic, not a test threshold.
+
+Regression coverage uses real wheel events over the chapter bar, small forward
+and larger reverse deltas, OS reduce/normal/system with a legacy saved reduction,
+hero fade restoration, and compact horizontal chapter scrolling. Production build
+and existing desktop/mobile navigation checks passed. Native Chrome's page tree
+was accessible, but its screenshot captured the foreground editor, so this does
+not establish visual verification in the user's existing Chrome window. Physical
+trackpad and phone checks remain pending.
+
+
 Recorded: 2026-11-05. Applies to the home page, venture debt page and future screens.
 This is a living incident record and implementation/verification contract for
 Codex, Claude and human contributors. Root `AGENTS.md` and `CLAUDE.md` point here.
