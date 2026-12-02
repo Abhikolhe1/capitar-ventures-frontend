@@ -33,7 +33,7 @@ export default function DisclaimerPage() {
       <article className="privacy-content disclaimer-content" aria-labelledby="disclaimer-title">
         <h1 id="disclaimer-title">{content.title}</h1>
         <p className="disclaimer-updated"><strong>Last updated:</strong> <time dateTime={content.lastUpdated}>{date}</time></p>
-        <div className="privacy-sections">
+        <div className="disclaimer-sections">
           {content.introduction.split(/\n\s*\n/).map((paragraph, index) => <p key={index}><LegalText text={paragraph} /></p>)}
           {content.sections.map((section, index) => (
             <section key={index} aria-labelledby={`disclaimer-section-${index}`}>

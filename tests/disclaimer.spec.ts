@@ -15,6 +15,8 @@ for (const [width, preference] of [[1440, 'no-preference'], [390, 'reduce'], [32
     await expect(article.locator('time')).toHaveAttribute('datetime', '2026-12-01');
     await expect(article).toContainText(content.introduction);
     await expect(article.locator('section')).toHaveCount(11);
+    expect(await article.locator('section').evaluateAll(sections => sections.every(section =>
+      getComputedStyle(section).paddingBottom === '0px'))).toBe(true);
     for (const section of content.sections) {
       await expect(article.getByRole('heading', { name: section.heading, exact: true })).toBeAttached();
       await expect(article).toContainText(section.body);
@@ -29,6 +31,9 @@ for (const [width, preference] of [[1440, 'no-preference'], [390, 'reduce'], [32
     await page.locator('#site-footer').getByRole('link', { name: 'DISCLAIMER', exact: true }).click();
     await expect(page).toHaveURL(/\/disclaimer$/);
     await expect(article.getByRole('heading', { level: 1 })).toHaveText('Disclaimer');
+    // Shared legal CSS can be loaded later by navigation; spacing must stay uniform.
+    expect(await article.locator('section').evaluateAll(sections => sections.every(section =>
+      getComputedStyle(section).paddingBottom === '0px'))).toBe(true);
   });
 }
 

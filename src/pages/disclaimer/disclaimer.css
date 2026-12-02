@@ -1,7 +1,7 @@
 .disclaimer-content h1 { font-size: 56px; line-height: 1.18; gap: 28px; }
 .disclaimer-content .disclaimer-updated { margin-bottom: 24px; }
-.disclaimer-content .privacy-sections { gap: 32px; }
-.disclaimer-page .disclaimer-content .privacy-sections section:nth-child(n) { padding-bottom: 0; }
+.disclaimer-sections { display: flex; flex-direction: column; gap: 32px; }
+.disclaimer-sections section { display: flex; flex-direction: column; gap: 18px; }
 .disclaimer-content p { width: 100%; }
 .disclaimer-content a { color: #193969; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
 .disclaimer-content a:focus-visible { outline: 2px solid #cc2334; outline-offset: 4px; }
