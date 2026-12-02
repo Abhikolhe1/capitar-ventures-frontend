@@ -1,0 +1,14 @@
+.accessibility-page .accessibility-content h1 { font-size: 56px; line-height: 1.18; gap: 28px; }
+.accessibility-page .accessibility-content .accessibility-updated { margin-bottom: 24px; }
+.accessibility-sections { display: flex; flex-direction: column; gap: 32px; }
+.accessibility-sections section { display: flex; flex-direction: column; gap: 18px; }
+.accessibility-page .accessibility-content p, .accessibility-page .accessibility-content ul, .accessibility-page .accessibility-content ol { width: 100%; }
+.accessibility-page .accessibility-content ul, .accessibility-page .accessibility-content ol { margin: 0; padding: 0 0 0 24px; color: #4e4354; font-size: 16px; line-height: 26px; }
+.accessibility-page .accessibility-content ul { list-style: disc; }
+.accessibility-page .accessibility-content ol { list-style: decimal; }
+.accessibility-page .accessibility-content li + li { margin-top: 12px; }
+.accessibility-page .accessibility-content a { color: #193969; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.accessibility-page .accessibility-content a:focus-visible { outline: 2px solid #cc2334; outline-offset: 4px; }
+@media (max-width: 899px) {
+  .accessibility-page .accessibility-content h1 { font-size: clamp(34px, 6vw, 56px); gap: 20px; }
+}

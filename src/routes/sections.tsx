@@ -23,6 +23,7 @@ export const PortfolioPage = lazy(() => import('src/pages/portfolio/portfolio-pa
 export const AboutUsPage = lazy(() => import('src/pages/about-us/about-us-page'));
 export const RegulatoryDisclosuresPage = lazy(() => import('src/pages/regulatory-disclosures/regulatory-disclosures-page'));
 export const DisclaimerPage = lazy(() => import('src/pages/disclaimer/disclaimer-page'));
+export const AccessibilityPage = lazy(() => import('src/pages/accessibility/accessibility-page'));
 export const PrivacyPolicyPage = lazy(() => import('src/pages/privacy-policy/privacy-policy-page'));
 export const CaseStudyPage = lazy(() => import('src/pages/case-study/case-study-page'));
 export const BlogPage = lazy(() => import('src/pages/blog'));
@@ -55,6 +56,7 @@ export const routesSection: RouteObject[] = [
   ...['/regulatory-disclosures', '/regulatory-disclosure'].map((path) => ({ path, element: <Suspense fallback={<Box sx={{ minHeight: '100vh', bgcolor: '#FFFFFF' }} />}><RegulatoryDisclosuresPage /></Suspense> })),
   { path: '/privacy-policy', element: <Suspense fallback={<Box sx={{ minHeight: '100vh', bgcolor: '#FFFFFF' }} />}><PrivacyPolicyPage /></Suspense> },
   { path: '/disclaimer', element: <Suspense fallback={<Box sx={{ minHeight: '100vh', bgcolor: '#FFFFFF' }} />}><DisclaimerPage /></Suspense> },
+  { path: '/accessibility', element: <Suspense fallback={<Box sx={{ minHeight: '100vh', bgcolor: '#FFFFFF' }} />}><AccessibilityPage /></Suspense> },
   { path: '/privacy', element: <Suspense fallback={<Box sx={{ minHeight: '100vh', bgcolor: '#FFFFFF' }} />}><PrivacyPolicyPage /></Suspense> },
   { path: '/blog', element: <Suspense fallback={<Box sx={{ minHeight: '100vh', bgcolor: '#111129' }} />}><BlogPage /></Suspense> },
   { path: '/portfolio', element: <Suspense fallback={<Box sx={{ minHeight: '100vh', bgcolor: '#111129' }} />}><PortfolioPage /></Suspense> },

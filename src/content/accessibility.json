@@ -1,0 +1,209 @@
+{
+  "title": "Accessibility Statement",
+  "lastUpdated": "2026-12-01",
+  "introduction": "Capitar Ventures is committed to making www.capitar.in usable by as many people as possible, including people with disabilities. We want everyone to be able to read about our work, find the information they need and get in touch with us.",
+  "sections": [
+    {
+      "heading": "Our standard",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "We aim for the website to meet the "
+            },
+            {
+              "type": "text",
+              "text": "Web Content Accessibility Guidelines (WCAG) 2.1, Level AA",
+              "bold": true
+            },
+            {
+              "type": "text",
+              "text": ", the widely used international standard for accessible websites."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "What we do",
+      "blocks": [
+        {
+          "type": "list",
+          "format": "unordered",
+          "children": [
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Use clear headings and a logical page structure, so the site works with screen readers."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Provide text alternatives for meaningful images, including portfolio company logos and team photos."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Make sure the site can be navigated with a keyboard, with a visible focus indicator."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Keep text and background colours at a readable contrast."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Let pages be zoomed up to 200% without losing content or functionality."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Avoid content that flashes, and keep animations short and non-essential to understanding the page."
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Write in plain language, and explain technical terms where we use them."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Known limitations",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "We review the site regularly, but some content may not yet be fully accessible. This may include documents in PDF format and content provided by third parties, such as external links. If you can't access something you need, please tell us and we will provide it in another format."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Feedback and help",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "If you have difficulty using any part of this website, or have suggestions on how we can improve accessibility, please contact us:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "format": "unordered",
+          "children": [
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Email:",
+                  "bold": true
+                },
+                {
+                  "type": "text",
+                  "text": " "
+                },
+                {
+                  "type": "link",
+                  "url": "mailto:corporate@capitar.in",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "corporate@capitar.in"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "list-item",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Phone:",
+                  "bold": true
+                },
+                {
+                  "type": "text",
+                  "text": " "
+                },
+                {
+                  "type": "link",
+                  "url": "tel:+919920849878",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "+91 99208 49878"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "Please tell us the page you were on and the problem you had. We aim to respond within 5 working days."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Review",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "We will review this statement and the website's accessibility at least once a year, and whenever we make significant changes to the site."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

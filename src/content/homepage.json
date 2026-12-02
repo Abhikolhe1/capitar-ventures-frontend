@@ -145,6 +145,11 @@
           "label": "REGULATORY DISCLOSURE",
           "href": "/regulatory-disclosures",
           "enabled": true
+        },
+        {
+          "label": "ACCESSIBILITY",
+          "href": "/accessibility",
+          "enabled": true
         }
       ],
       "copyright": "© 2025 — COPYRIGHT",

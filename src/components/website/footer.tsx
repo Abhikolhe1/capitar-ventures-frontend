@@ -403,6 +403,9 @@ export function Footer({ data, brandLogo }: { data?: FooterContent; brandLogo?: 
     if (label === 'Regulatory Disclosure' || label === 'Disclaimer') return {
       ...configured, label: label.toUpperCase(), href: label === 'Disclaimer' ? '/disclaimer' : '/regulatory-disclosures', enabled: true,
     };
+    if (label === 'Accessibility') return {
+      ...configured, label: label.toUpperCase(), href: '/accessibility', enabled: true,
+    };
     return { ...configured, label: label.toUpperCase(), enabled: configured?.enabled ?? false };
   });
   const aiLinks = data.aiLinks.map((item) => ({
