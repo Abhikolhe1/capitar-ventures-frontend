@@ -395,13 +395,13 @@ export function Footer({ data, brandLogo }: { data?: FooterContent; brandLogo?: 
       : item
   );
   const socialLinks = data.socialLinks.filter((item) => item.label.trim().toLowerCase() !== 'facebook');
-  // Keep the updated legal labels visible; only CMS entries with a URL are links.
+  // Keep implemented legal pages available even with older CMS footer content.
   const legalLinks = ['Disclaimer', 'Privacy Policy', 'Regulatory Disclosure', 'Accessibility'].map((label) => {
     const configured = data.legalLinks.find((item) =>
       label === 'Privacy Policy' ? /privacy/i.test(item.label) : item.label.trim().toLowerCase() === label.toLowerCase()
     );
-    if (label === 'Regulatory Disclosure') return {
-      ...configured, label: label.toUpperCase(), href: '/regulatory-disclosures', enabled: true,
+    if (label === 'Regulatory Disclosure' || label === 'Disclaimer') return {
+      ...configured, label: label.toUpperCase(), href: label === 'Disclaimer' ? '/disclaimer' : '/regulatory-disclosures', enabled: true,
     };
     return { ...configured, label: label.toUpperCase(), enabled: configured?.enabled ?? false };
   });

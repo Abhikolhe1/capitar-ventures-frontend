@@ -129,7 +129,8 @@
       "legalLinks": [
         {
           "label": "DISCLAIMER",
-          "enabled": false
+          "href": "/disclaimer",
+          "enabled": true
         },
         {
           "label": "IMPRINT",

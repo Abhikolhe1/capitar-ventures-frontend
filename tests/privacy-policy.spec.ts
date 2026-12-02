@@ -21,7 +21,7 @@ for (const [width, preference] of [[1440, 'no-preference'], [390, 'reduce'], [32
     const footer = page.locator('#site-footer');
     await footer.scrollIntoViewIfNeeded();
     await expect(footer.locator('[data-footer-registration]')).toContainText('INP000010308');
-    await expect(footer.getByRole('link', { name: 'PRIVACY', exact: true })).toHaveAttribute('href', '/privacy-policy');
+    await expect(footer.getByRole('link', { name: 'PRIVACY POLICY', exact: true })).toHaveAttribute('href', '/privacy-policy');
     const geometry = await footer.evaluate(el => {
       const registration = el.querySelector('[data-footer-registration]')!.getBoundingClientRect();
       const shortcuts = el.querySelector('[aria-label="Explore Capitar with AI"]')!.getBoundingClientRect();
@@ -29,7 +29,7 @@ for (const [width, preference] of [[1440, 'no-preference'], [390, 'reduce'], [32
       const panel = el.querySelector('[data-footer-panel]')!.getBoundingClientRect();
       return { registration: registration.toJSON(), shortcuts: shortcuts.toJSON(), legal: legal.toJSON(), panel: panel.toJSON() };
     });
-    expect(geometry.registration.top).toBeGreaterThanOrEqual(geometry.shortcuts.bottom);
+    expect(geometry.registration.bottom).toBeLessThanOrEqual(geometry.shortcuts.top);
     expect(geometry.registration.bottom).toBeLessThanOrEqual(geometry.legal.top);
     expect(geometry.registration.right).toBeLessThanOrEqual(geometry.panel.right);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
@@ -41,7 +41,7 @@ for (const [width, preference] of [[1440, 'no-preference'], [390, 'reduce'], [32
       await expect(page.locator('header')).toHaveCSS('opacity', '1');
       await page.screenshot({ path: path.join(screenshots, 'privacy-desktop-top.png') });
     }
-    await footer.getByRole('link', { name: 'PRIVACY', exact: true }).click();
+    await footer.getByRole('link', { name: 'PRIVACY POLICY', exact: true }).click();
     await expect(page).toHaveURL(/\/privacy-policy$/);
   });
 }
