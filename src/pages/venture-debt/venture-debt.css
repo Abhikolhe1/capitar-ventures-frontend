@@ -656,13 +656,7 @@ html[data-motion='reduced'] .vd-signal-number > span {
   left: -260.46%;
 }
 .vd-faq {
-  position: relative;
   padding: 62px 0 72px;
-}
-.vd-faq-divider {
-  position: absolute;
-  inset: 0 0 auto;
-  border-top: 1px solid #ddd;
 }
 
 /* Figma 2338:755: copy/image above a single row of three complete outcomes.
@@ -732,6 +726,7 @@ html[data-motion='reduced'] .vd-signal-number > span {
 }
 .vd-questions {
   margin-top: 40px;
+  border-top: 1px solid #ddd;
 }
 .vd-question {
   border-bottom: 1px solid #eee;

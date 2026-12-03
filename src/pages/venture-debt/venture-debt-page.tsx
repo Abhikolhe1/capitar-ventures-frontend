@@ -352,7 +352,6 @@ export default function VentureDebtPage() {
           className="vd-light vd-faq"
           aria-labelledby="vd-faq-title"
         >
-          <div className="vd-container vd-faq-divider" aria-hidden="true" />
           <div className="vd-container">
             <div className="vd-heading-row">
               <div>
