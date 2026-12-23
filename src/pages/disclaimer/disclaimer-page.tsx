@@ -29,7 +29,7 @@ export default function DisclaimerPage() {
   });
   return (
     <MainLayout global={homepage.global} loading={loading} colorFlow={false} mainClassName="privacy-page disclaimer-page">
-      <PageMeta title={`${content.title} | Capitar Ventures`} description="Read the Capitar Ventures website Disclaimer." path="/disclaimer" />
+      <PageMeta setTitle title={`${content.title} | Capitar Ventures`} description="Read the Capitar Ventures website Disclaimer." path="/disclaimer" />
       <article className="privacy-content disclaimer-content" aria-labelledby="disclaimer-title">
         <h1 id="disclaimer-title">{content.title}</h1>
         <p className="disclaimer-updated"><strong>Last updated:</strong> <time dateTime={content.lastUpdated}>{date}</time></p>

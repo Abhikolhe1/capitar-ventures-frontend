@@ -35,7 +35,7 @@ export default function AccessibilityPage() {
   });
   return (
     <MainLayout global={homepage.global} loading={loading} colorFlow={false} mainClassName="privacy-page accessibility-page">
-      <PageMeta title={`${content.title} | Capitar Ventures`} description="Read the Capitar Ventures Accessibility Statement and find contact details for accessibility feedback and help." path="/accessibility" />
+      <PageMeta setTitle title={`${content.title} | Capitar Ventures`} description="Read the Capitar Ventures Accessibility Statement and find contact details for accessibility feedback and help." path="/accessibility" />
       <article className="privacy-content accessibility-content" aria-labelledby="accessibility-title">
         <h1 id="accessibility-title">{content.title}</h1>
         <p className="accessibility-updated"><strong>Last updated:</strong> <time dateTime={content.lastUpdated}>{date}</time></p>

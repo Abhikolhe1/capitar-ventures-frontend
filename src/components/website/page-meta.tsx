@@ -1,12 +1,12 @@
 import { useEffect } from 'react';
 
-// Per-page search and link-preview tags. React 19 places <title>, <meta> and <link>
+// Per-page search and link-preview tags. React 19 places <meta> and <link>
 // in the document head. Absolute URLs follow the address the site is served from.
 type Props = {
   title: string;
   description: string;
   path: string;
-  /** Render the <title> element too (pages that already set document.title omit it). */
+  /** Update the existing document title (pages that manage their own title omit it). */
   setTitle?: boolean;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 };
@@ -17,13 +17,15 @@ export function PageMeta({ title, description, path, setTitle = false, jsonLd }:
   useEffect(() => {
     document.querySelectorAll('meta[data-default-meta]').forEach((element) => element.remove());
   }, []);
+  useEffect(() => {
+    if (setTitle) document.title = title;
+  }, [setTitle, title]);
   const origin = typeof window === 'undefined' ? '' : window.location.origin;
   const url = `${origin}${path}`;
   // "<" is escaped so CMS text can never close the script element early.
   const structuredData = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : '';
   return (
     <>
-      {setTitle && <title>{title}</title>}
       <meta name="description" content={description} />
       <link rel="canonical" href={url} />
       <meta property="og:type" content="website" />

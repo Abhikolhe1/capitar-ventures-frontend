@@ -22,7 +22,7 @@ export default function PrivacyPolicyPage() {
       colorFlow={false}
       mainClassName="privacy-page"
     >
-      <PageMeta
+      <PageMeta setTitle
         title={`${content.title} | Capitar Ventures`}
         description="Read the Capitar Ventures Privacy Policy."
         path="/privacy-policy"

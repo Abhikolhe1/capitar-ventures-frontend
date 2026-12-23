@@ -3,7 +3,7 @@ import type { RefObject } from 'react';
 import gsap from 'gsap';
 import { useLayoutEffect } from 'react';
 
-import { useSiteReducedMotion } from 'src/hooks/use-site-motion';
+import { useSiteReducedMotion, reducedRevealMotionQuery } from 'src/hooks/use-site-motion';
 
 import homepage from 'src/content/homepage.json';
 
@@ -58,6 +58,7 @@ export function usePageColorFlow(scope: RefObject<HTMLElement | null>, loading: 
         opacity: element.style.getPropertyValue('opacity'),
         priority: element.style.getPropertyPriority('opacity'),
       })) : [];
+      const revealPreference = window.matchMedia(reducedRevealMotionQuery);
       const artwork = root.querySelector<HTMLElement>('#capital-efficiency > img');
       const artworkOpacity = artwork?.style.opacity ?? '';
       // Opt-in artwork surfaces follow the same canvas as their section. Opaque image
@@ -162,13 +163,24 @@ export function usePageColorFlow(scope: RefObject<HTMLElement | null>, loading: 
         }
         if (heroFade !== lastHeroFade) {
           fading.forEach(item => {
-            item.element.style.setProperty('opacity', String(Math.max(0, 1 - heroFade * (item.background ? 1 : 1.5))), 'important');
+            const keepVisible = !item.background && (revealPreference.matches || item.element.contains(document.activeElement));
+            item.element.style.setProperty('opacity', String(keepVisible ? 1 : Math.max(0, 1 - heroFade * (item.background ? 1 : 1.5))), 'important');
           });
           lastHeroFade = heroFade;
         }
       };
       const schedule = () => { if (!frame) frame = requestAnimationFrame(paint); };
       const measure = () => { needsMeasure = true; schedule(); };
+      const refreshHeroFade = () => { lastHeroFade = -1; schedule(); };
+      const revealFocusedHero = () => {
+        fading.forEach(item => {
+          if (item.element.contains(document.activeElement)) item.element.style.setProperty('opacity', '1', 'important');
+        });
+        refreshHeroFade();
+      };
+      hero?.addEventListener('focusin', revealFocusedHero);
+      hero?.addEventListener('focusout', refreshHeroFade);
+      revealPreference.addEventListener('change', refreshHeroFade);
       // Header switches CTA components after the hero; editorial tabs can replace their CTA.
       const ctaObserver = new MutationObserver(() => {
         ctas = Array.from(root.querySelectorAll<HTMLElement>('[data-flow-cta]'));
@@ -191,6 +203,9 @@ export function usePageColorFlow(scope: RefObject<HTMLElement | null>, loading: 
         });
         window.removeEventListener('scroll', schedule);
         window.removeEventListener('resize', measure);
+        hero?.removeEventListener('focusin', revealFocusedHero);
+        hero?.removeEventListener('focusout', refreshHeroFade);
+        revealPreference.removeEventListener('change', refreshHeroFade);
         canvas.remove();
         root.style.backgroundColor = rootBackground;
         root.style.isolation = rootIsolation;

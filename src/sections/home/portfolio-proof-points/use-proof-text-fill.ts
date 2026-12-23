@@ -4,15 +4,17 @@ import gsap from 'gsap';
 import { useLayoutEffect } from 'react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-import { useSiteReducedMotion } from 'src/hooks/use-site-motion';
+import useMediaQuery from '@mui/material/useMediaQuery';
+
 import { scheduleScrollRefresh } from 'src/hooks/scroll-refresh';
+import { reducedRevealMotionQuery } from 'src/hooks/use-site-motion';
 
 import { websiteTokens } from 'src/theme/website-theme';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export function useProofTextFill(scope: RefObject<HTMLElement | null>, signature: string) {
-  const reducedMotion = useSiteReducedMotion();
+  const reducedMotion = useMediaQuery(reducedRevealMotionQuery);
   useLayoutEffect(() => {
     if (!scope.current) return undefined;
     const media = gsap.matchMedia();

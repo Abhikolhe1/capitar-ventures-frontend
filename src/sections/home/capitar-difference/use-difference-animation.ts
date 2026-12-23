@@ -18,10 +18,10 @@ export function useDifferenceAnimation(scope: RefObject<HTMLElement | null>, sig
     const context = gsap.context(() => {
       const section = scope.current!;
       const intro = section.querySelectorAll('[data-difference-heading], [data-difference-intro-description]');
-      disposers.push(createDirectionalReveal(intro, section, { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.08, ease: 'power2.out' }, desktop ? 'top 85%' : 'top 70%'));
+      disposers.push(createDirectionalReveal(intro, section, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.9, stagger: 0.08, ease: 'power2.out' }, desktop ? 'top 85%' : 'top 70%'));
       section.querySelectorAll<HTMLElement>('[data-difference-card]').forEach((card, index) => {
         const content = card.querySelectorAll('[data-difference-title], [data-difference-description], [data-difference-image]');
-        disposers.push(createDirectionalReveal(content, card, { autoAlpha: 0, y: 18, filter: 'blur(3px)' }, { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 0.9, stagger: 0.06, ease: 'power2.out' }, desktop && index === 0 ? 'top 85%' : 'top 70%'));
+        disposers.push(createDirectionalReveal(content, card, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.9, stagger: 0.06, ease: 'power2.out' }, desktop && index === 0 ? 'top 85%' : 'top 70%'));
       });
     }, scope);
     const cancel = scheduleScrollRefresh();

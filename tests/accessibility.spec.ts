@@ -4,6 +4,34 @@ import { test, expect } from '@playwright/test';
 const content = JSON.parse(readFileSync(new URL('../src/content/accessibility.json', import.meta.url), 'utf8'));
 const blockText = (node: any): string => typeof node.text === 'string' ? node.text : (node.children || []).map(blockText).join('');
 
+test('legal page titles and descriptions update on reload and footer navigation', async ({ page }) => {
+  await page.route('**/api/**', route => route.fulfill({ status: 503, body: '{}' }));
+  const pages = [
+    ['/privacy-policy', 'Privacy Policy'],
+    ['/regulatory-disclosures', 'Regulatory Disclosures'],
+    ['/disclaimer', 'Disclaimer'],
+    ['/accessibility', 'Accessibility Statement'],
+    ['/404', 'Page Not Found'],
+  ];
+  const descriptions = new Set<string>();
+  for (const [path, title] of pages) {
+    await page.goto(path);
+    await expect(page).toHaveTitle(`${title} | Capitar Ventures`);
+    const description = page.locator('head meta[name="description"]');
+    await expect(description).toHaveCount(1);
+    descriptions.add(await description.getAttribute('content') || '');
+  }
+  expect(descriptions.size).toBe(pages.length);
+  await page.goto('/');
+  await expect(page).toHaveTitle('Capitar Ventures | Venture Debt for Startups in India');
+  await page.evaluate(() => { document.documentElement.dataset.navigationCheck = 'same-document'; });
+  for (const [label, title] of [['Privacy Policy', 'Privacy Policy'], ['Regulatory Disclosure', 'Regulatory Disclosures'], ['Disclaimer', 'Disclaimer'], ['Accessibility', 'Accessibility Statement']]) {
+    await page.locator('#site-footer').getByRole('link', { name: label, exact: false }).click();
+    await expect(page).toHaveTitle(`${title} | Capitar Ventures`);
+    await expect(page.locator('html')).toHaveAttribute('data-navigation-check', 'same-document');
+  }
+});
+
 for (const [width, preference] of [[1440, 'no-preference'], [390, 'reduce'], [320, null], [720, null]] as const) {
   test(`Accessibility Statement content and keyboard links at ${width}px, OS ${preference}`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });

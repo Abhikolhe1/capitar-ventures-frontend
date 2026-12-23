@@ -17,8 +17,8 @@ export function useCaseStudyAnimation(scope: RefObject<HTMLElement | null>, sign
         // Phones: begin as soon as each part enters the screen and fade only, so content
         // is already filled by the time it is read and never slides against the scroll.
         disposers.push(mobile
-          ? createDirectionalReveal(element, element, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5, ease: 'power1.out' }, 'top bottom', 0.5)
-          : createDirectionalReveal(element, element, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.85, ease: 'power2.out' }));
+          ? createDirectionalReveal(element, element, { opacity: 0 }, { opacity: 1, duration: 0.5, ease: 'power1.out' }, 'top bottom', 0.5)
+          : createDirectionalReveal(element, element, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.85, ease: 'power2.out' }));
       });
     }, scope);
     const cancel = scheduleScrollRefresh();

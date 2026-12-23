@@ -13,6 +13,8 @@ import DialogContent from '@mui/material/DialogContent';
 import DialogActions from '@mui/material/DialogActions';
 import useMediaQuery from '@mui/material/useMediaQuery';
 
+import { RouterLink } from 'src/routes/components/router-link';
+
 import fallback from 'src/content/homepage.json';
 import { websiteTokens } from 'src/theme/website-theme';
 import { footerViewportStyles } from 'src/theme/homepage-viewport';
@@ -33,11 +35,12 @@ function FooterLink({
   underline?: boolean;
 }) {
   const enabled = item.enabled && !!item.href;
+  const internal = enabled && item.href?.startsWith('/') && !item.href.startsWith('//') && !item.href.includes('#');
   // Other sites (e.g. LinkedIn) open in a new tab; site paths and mailto/tel stay in place.
   const external = enabled && /^https?:\/\//i.test(item.href ?? '');
   return (
     <Box
-      component={enabled ? 'a' : 'span'}
+      component={internal ? RouterLink : enabled ? 'a' : 'span'}
       href={enabled ? item.href : undefined}
       target={external ? '_blank' : undefined}
       rel={external ? 'noopener noreferrer' : undefined}
@@ -107,7 +110,7 @@ function CopyContact({ label, value, href }: { label: string; value: string; hre
         <IconButton
           aria-label={`Copy ${label.toLowerCase()}`}
           onClick={copy}
-          sx={{ p: 0, minWidth: 24, minHeight: 24, color: '#66666E', flexShrink: 0 }}
+          sx={{ p: 0, minWidth: 24, minHeight: 24, color: '#66666E', flexShrink: 0, '&:focus-visible, &.Mui-focusVisible': { outline: '2px solid #193969', outlineOffset: 3 } }}
         >
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <rect

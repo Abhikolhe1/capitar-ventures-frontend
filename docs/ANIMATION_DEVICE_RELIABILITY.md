@@ -378,3 +378,20 @@ Automated Chrome verification covers desktop/mobile layout at device pixel ratio
 1, 2 and 3, plus existing footer alignment and click-flow checks under normal,
 reduced and real-system OS preferences. Compared before/after logo crops visually.
 These results do not establish physical-device or existing-profile behavior.
+
+## 23 December 2026: accessible content reveals
+
+The Capitar accessibility request updates the earlier full-motion policy for content
+entrance and directional scroll reveals. These now use opacity and transform only,
+reveal immediately when focused, and show immediately under the OS reduced-motion
+preference. Use the shared `reducedRevealMotionQuery` for these effects. The hero
+video, logo marquee and other site motion retain the earlier policy. Legacy saved
+choices are still ignored. Check both normal and reduced motion, preference changes,
+and keyboard navigation when editing or adding reveals.
+Local automated Chrome verification with bundled fallback content: zero reveal
+wrappers with hidden visibility on Home, About Us, Venture Debt and Portfolio;
+all checked reveal wrappers fully opaque under OS reduce. The audit's broad hidden
+text query also counts intentionally collapsed controls (inactive case-study
+captions, team biographies and Venture Debt signal details). Check reveal targets
+separately from these interactive panels. Live CMS and deployed-site checks remain
+pending.

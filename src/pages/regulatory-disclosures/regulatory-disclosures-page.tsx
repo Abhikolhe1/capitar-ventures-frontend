@@ -30,7 +30,7 @@ export default function RegulatoryDisclosuresPage() {
   useEffect(() => { window.scrollTo(0, 0); }, []);
   return (
     <MainLayout global={homepage.global} loading={loading} colorFlow={false} mainClassName="privacy-page regulatory-page">
-      <PageMeta title={`${content.title} | Capitar Ventures`} description="Fund information, investor grievance contacts and regulatory disclosures for Capitar Ventures." path="/regulatory-disclosures" />
+      <PageMeta setTitle title={`${content.title} | Capitar Ventures`} description="Fund information, investor grievance contacts and regulatory disclosures for Capitar Ventures." path="/regulatory-disclosures" />
       <article className="privacy-content regulatory-content" aria-labelledby="regulatory-title">
         <h1 id="regulatory-title">{content.title}</h1>
         <div className="privacy-sections">

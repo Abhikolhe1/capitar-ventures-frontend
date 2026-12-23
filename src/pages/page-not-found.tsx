@@ -5,6 +5,7 @@ import { useHomepage } from 'src/hooks/use-homepage';
 
 import { MainLayout } from 'src/layouts/website/main-layout';
 
+import { PageMeta } from 'src/components/website/page-meta';
 import { SectionBadge } from 'src/components/website/section-badge';
 import { ContentButton } from 'src/components/website/content-button';
 
@@ -20,7 +21,7 @@ export default function Page() {
   const { content, loading } = useHomepage();
   return (
     <MainLayout global={content.global} loading={loading}>
-      <title>Page not found | Capitar Ventures</title>
+      <PageMeta setTitle title="Page Not Found | Capitar Ventures" description="The requested Capitar Ventures page could not be found. Browse the website to find the information you need." path="/404" />
       <meta name="robots" content="noindex" />
       <Box
         component="section"

@@ -48,6 +48,11 @@ export function MainLayout({
           position: 'relative',
           minHeight: '100vh',
           '& main > section': { scrollMarginTop: '96px' },
+          '& [data-entrance]:focus-within': {
+            opacity: '1 !important',
+            transform: 'none !important',
+            transition: 'none !important',
+          },
           '& [data-cta-transition]': {
             backgroundColor: 'var(--cta-flow-background) !important',
           },

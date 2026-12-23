@@ -5,9 +5,9 @@ Before changing a screen, layout, animation or responsive behavior, read
 Follow its implementation policy and select the checks relevant to the change.
 
 - Share the site's motion setting through `src/hooks/use-site-motion.ts` and
-  `html[data-motion]`. The approved behavior is full motion by default with a
-  no visitor toggle (user-approved 5 November 2026). Do not independently disable
-  screen effects using OS motion queries or change this policy without approval.
+  `html[data-motion]`. Content entrance and directional scroll reveals respect the
+  OS reduced-motion preference (December 2026 accessibility requirements).
+  Other effects retain the approved full-motion policy with no visitor toggle.
 - Keep touch scrolling native and content usable in compact layouts and when
   images, autoplay, storage, canvas or optional browser APIs fail.
 - Test both OS motion preferences, old saved reduction choices and the real system
