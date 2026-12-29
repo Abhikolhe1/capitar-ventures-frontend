@@ -378,7 +378,18 @@ export default function VentureDebtPage() {
                     id={`faq-panel-${i}`}
                     role="region"
                     aria-labelledby={`faq-${i}`}
-                    hidden={faq !== i}
+                    ref={(panel) => {
+                      if (!panel) return undefined;
+                      if (faq === i) {
+                        panel.removeAttribute('hidden');
+                        return undefined;
+                      }
+                      // React treats hidden as a boolean. Keep collapsed text searchable by Find.
+                      panel.setAttribute('hidden', 'until-found');
+                      const reveal = () => setFaq(i);
+                      panel.addEventListener('beforematch', reveal);
+                      return () => panel.removeEventListener('beforematch', reveal);
+                    }}
                   >
                     <p>{answer}</p>
                   </div>

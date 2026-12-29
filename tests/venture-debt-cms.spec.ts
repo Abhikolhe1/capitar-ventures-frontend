@@ -2,6 +2,31 @@ import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 const fallback = JSON.parse(readFileSync(new URL('../src/content/venture-debt.json', import.meta.url), 'utf8'));
 
+test('browser search can find a collapsed FAQ and reveal it without a click', async ({ page }) => {
+  const content = structuredClone(fallback);
+  const phrase = 'Flexible repayment schedules';
+  content.faq.items[1].answer = phrase;
+  await page.route('**/api/**', route => route.fulfill({ status: 503, body: '{}' }));
+  await page.route('**/api/venture-debt', route => route.fulfill({ json: { data: content } }));
+  await page.goto('/venture-debt');
+  const answer = page.locator('#faq-panel-1');
+  const toggle = page.locator('#faq-1');
+  await expect(answer).toHaveText(phrase);
+  await expect(answer).toHaveAttribute('hidden', 'until-found');
+  await expect(answer).toBeHidden();
+  expect(await page.evaluate(text => window.find(text), phrase)).toBe(true);
+
+  // Text fragments trigger the browser's native beforematch event, just like Find.
+  await page.goto('/venture-debt#:~:text=' + encodeURIComponent(phrase));
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  await expect(answer).toBeVisible();
+  await expect(page.locator('#faq-0')).toHaveAttribute('aria-expanded', 'false');
+  await toggle.press('Enter');
+  await expect(answer).toHaveAttribute('hidden', 'until-found');
+  await toggle.click();
+  await expect(answer).toBeVisible();
+});
+
 test('live backend content and uploaded media render in the frontend', async ({ page }) => {
   const published = page.waitForResponse(response => new URL(response.url()).pathname === '/api/venture-debt');
   await page.goto('/venture-debt');
