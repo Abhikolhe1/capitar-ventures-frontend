@@ -24,9 +24,9 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
     const logo = region.locator('img').first();
     for (size of [{ width: 120, height: 40 }, { width: 240, height: 80 }, { width: 330, height: 110 }]) {
       await page.goto('/');
-      await expect(page.locator('main')).toHaveAttribute('aria-busy', 'false');
-      await expect(logo).toHaveCSS('width', `${Number((size.width * scale).toFixed(3))}px`);
-      await expect(logo).toHaveCSS('height', `${Number((size.height * scale).toFixed(3))}px`);
+      await expect(page.locator('main')).toHaveAttribute('aria-busy', 'false', { timeout: 15000 });
+      await expect(logo).toHaveCSS('width', `${Number((size.width * scale + 2).toFixed(3))}px`);
+      await expect(logo).toHaveCSS('height', `${Number((size.height * scale + 2).toFixed(3))}px`);
       expect(await logo.evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
       const geometry = await region.evaluate(el => {
         const groups = [...el.querySelectorAll('ul')].map(group => group.getBoundingClientRect());

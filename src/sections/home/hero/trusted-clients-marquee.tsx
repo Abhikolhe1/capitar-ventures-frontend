@@ -67,10 +67,10 @@ export function TrustedClientsMarquee({ clients }: { clients: HeroContent['trust
                   height={client.height || 40}
                   sx={{
                     display: 'block',
-                    // CMS dimensions define the logo box; compact screens use the same 70% scale.
-                    width: { xs: client.width * 0.7, sm: client.width },
+                    // Add 2px after scaling so compact screens get the same increase.
+                    width: { xs: client.width * 0.7 + 2, sm: client.width + 2 },
                     maxWidth: 'none',
-                    height: { xs: (client.height || 40) * 0.7, sm: client.height || 40 },
+                    height: { xs: (client.height || 40) * 0.7 + 2, sm: (client.height || 40) + 2 },
                     objectFit: 'contain',
                   }}
                 />
